@@ -1,0 +1,64 @@
+
+body {
+  background-color: #f5f3eb;
+  font-family: Arial, sans-serif;
+}
+
+.employee-form {
+  background-color: white;
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 25px;
+  border: 2px solid #a3b18a;
+  border-radius: 10px;
+}
+
+.employee-form h1 {
+  color: #496b50;
+  text-align: center;
+}
+
+.employee-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.employee-form label {
+  color: #344e41;
+  text-align: left;
+}
+
+.employee-form input {
+  padding: 10px;
+  border: 1px solid #a3b18a;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.employee-form button {
+  background-color: #588157;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.employee-form button:hover {
+  background-color: #3a5a40;
+}
+
+.employee-form input:focus-visible,
+.employee-form button:focus-visible {
+  outline: 3px solid #344e41;
+  outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+  .employee-form {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+}
