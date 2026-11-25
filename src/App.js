@@ -1,10 +1,24 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import EmployeeForm from './components/EmployeeForm';
 import './App.css';
 
 function App() {
+  const [employees, setEmployees] = useState(() => {
+    const savedEmployees = localStorage.getItem('employees');
+    return savedEmployees ? JSON.parse(savedEmployees) : [];
+  });
+
+  function saveData(data) {
+    localStorage.setItem('employees', JSON.stringify(data));
+  }
+
+  function addEmployee(employee) {
+    const updatedEmployees = [...employees, employee];
+    setEmployees(updatedEmployees);
+    saveData(updatedEmployees);
+  }
+
   return (
     <BrowserRouter>
       <div className="App">
@@ -19,7 +33,7 @@ function App() {
           <Route path="/" element={<h1>Welcome to My First React Website!</h1>} />
           <Route path="/about" element={<h1>About This Website</h1>} />
           <Route path="/contact" element={<h1>Contact Page</h1>} />
-          <Route path="/employee" element={<EmployeeForm />} />
+          <Route path="/employee" element={<EmployeeForm addEmployee={addEmployee} />} />
         </Routes>
       </div>
     </BrowserRouter>
